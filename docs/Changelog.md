@@ -1,6 +1,8 @@
 # Changelog
 
 ## TBA
+- OIDC deeplink validation errors identify the OIDC parser and no longer include the redirect URI or its query parameter values [(#256)](https://github.com/wultra/mtoken-sdk-android/issues/256).
+- `OIDCUtils` logs identify the failed operation without including raw exception messages.
 - Improved time handling in `PreApprovalScreensRecorder` [(#245)](https://github.com/wultra/mtoken-sdk-android/issues/245).
     - The recorder now captures device time, and `OperationsService.authorizeOperation` and `OperationsService.rejectOperation` align the recorded timestamps to server time, synchronizing the time first if needed ([documentation](Using-Operations-Service.md#predefined-record-helper-preapprovalscreensrecorder)).
     - If the time synchronization fails, `authorizeOperation` and `rejectOperation` report the failure as `ApiErrorException` (with the original error as its cause) and the operation is not sent.
