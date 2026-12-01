@@ -94,11 +94,11 @@ Before you run the tests, make sure:
 
 ### Release Versioning
 
-The version number is composed of three parts: `major.minor.patch`, e.g. `1.0.0`.
+Releases follow [Semantic Versioning 2.0.0](https://semver.org/). The version number is composed of three parts: `major.minor.patch`, e.g. `1.0.0`.
 
-- The `major` version is incremented when a milestone is reached, e.g. a platform version is updated or major principle is changed.
-- The `minor` version is incremented when a new feature is added or a significant change is made. Minor changes can be API incompatible, but they should not break existing functionality.
-- The `patch` version is incremented when a bug fix is introduced. No API changes are allowed in patch releases, and they should not break existing functionality or introduce new features.
+- Increment `major` when making incompatible changes to the public API.
+- Increment `minor` when adding backward-compatible functionality or deprecating public API functionality.
+- Increment `patch` when making only backward-compatible bug fixes.
 
 ### Each release should contain following changes
 
