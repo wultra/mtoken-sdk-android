@@ -74,7 +74,7 @@ class OIDCUtils {
                 secureRandom.nextBytes(randomBytes)
                 Base64.encodeToString(randomBytes, Base64.URL_SAFE or Base64.NO_PADDING or Base64.NO_WRAP)
             } catch (e: Exception) {
-                WMTLogger.e("OIDC: Error generating random Base64 string: ${e.message}")
+                WMTLogger.e("OIDCUtils: failed to generate a secure random Base64 string")
                 throw RuntimeException("Failed to generate a secure random Base64 string", e)
             }
         }
@@ -108,7 +108,7 @@ class OIDCUtils {
                     }
                     .build()
             } catch (e: Exception) {
-                WMTLogger.w("OIDC: Failed to create authorization URI: ${e.message}")
+                WMTLogger.w("OIDCUtils: failed to build the authorization URI")
                 throw IllegalArgumentException("Failed to create a valid authorization URI", e)
             }
         }
@@ -124,13 +124,13 @@ class OIDCUtils {
         @Throws
         fun processDeeplink(uriDeeplink: Uri, oidcAuthorizationRequest: OIDCAuthorizationRequest): OIDCPowerAuthActivationAttributes {
             val code = uriDeeplink.getQueryParameter("code")
-                ?: throw IllegalArgumentException("OIDC: Missing 'code' parameter in deeplink: $uriDeeplink")
+                ?: throw IllegalArgumentException("OIDCUtils: deeplink rejected because the 'code' parameter is missing")
 
             val state = uriDeeplink.getQueryParameter("state")
-                ?: throw IllegalArgumentException("OIDC: Missing 'state' parameter in deeplink: $uriDeeplink")
+                ?: throw IllegalArgumentException("OIDCUtils: deeplink rejected because the 'state' parameter is missing")
 
             if (state != oidcAuthorizationRequest.state) {
-                throw IllegalArgumentException("OIDC: Invalid 'state' parameter in deeplink: $uriDeeplink")
+                throw IllegalArgumentException("OIDCUtils: deeplink rejected because the 'state' parameter does not match")
             }
 
             return OIDCPowerAuthActivationAttributes(
