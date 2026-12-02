@@ -1,6 +1,6 @@
 # Changelog
 
-## TBA
+## 4.0.0
 - PAC parsing errors now identify `PACUtils` as the source without exposing scanned QR codes, deeplink URIs, or JWT contents [(#257)](https://github.com/wultra/mtoken-sdk-android/issues/257).
 - OIDC deeplink validation errors identify the OIDC parser and no longer include the redirect URI or its query parameter values [(#256)](https://github.com/wultra/mtoken-sdk-android/issues/256).
 - `OIDCUtils` logs identify the failed operation without including raw exception messages.
