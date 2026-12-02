@@ -17,11 +17,45 @@
 package com.wultra.android.mtokensdk.api.operation
 
 import android.net.Uri
+import com.wultra.android.mtokensdk.log.WMTLogListener
+import com.wultra.android.mtokensdk.log.WMTLogger
 import com.wultra.android.mtokensdk.operation.PACUtils
 import org.junit.Assert
 import org.junit.Test
 
 class PACUtilsTests {
+
+    @Test
+    fun `invalid QR inputs log errors without scanned data`() {
+        val marker = "pac-test-marker"
+        val errors = mutableListOf<String>()
+        val previousListener = WMTLogger.logListener
+        val previousLevel = WMTLogger.verboseLevel
+        WMTLogger.verboseLevel = WMTLogger.VerboseLevel.OFF
+        WMTLogger.logListener = object : WMTLogListener {
+            override val followVerboseLevel = false
+            override fun error(message: String) {
+                errors.add(message)
+            }
+            override fun warning(message: String) = Unit
+            override fun info(message: String) = Unit
+            override fun debug(message: String) = Unit
+        }
+
+        try {
+            val invalidCodes = listOf("pac://$marker", "pac:$marker", marker, "$marker..signature", "$marker.A")
+            invalidCodes.forEach { code ->
+                errors.clear()
+                Assert.assertNull(PACUtils.parseQRCode(code))
+                Assert.assertTrue("Expected an error log", errors.isNotEmpty())
+                Assert.assertTrue("Error log should identify the PAC parser", errors.all { it.startsWith("PACUtils:") })
+                Assert.assertFalse("Error log contains scanned data", errors.any { marker in it })
+            }
+        } finally {
+            WMTLogger.logListener = previousListener
+            WMTLogger.verboseLevel = previousLevel
+        }
+    }
 
     @Test
     fun `test parseQRCode with empty code`() {

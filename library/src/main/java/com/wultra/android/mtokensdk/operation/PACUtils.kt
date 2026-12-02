@@ -48,7 +48,7 @@ class PACUtils {
                 // Deeplink can have two query items with operationId & optional totp or single query item with JWT value
                 uri.getQueryParameter("oid")?.let { operationId ->
                     if (uri.query?.contains(operationId) == false) {
-                        WMTLogger.e("Operation could not be resolved - probably contains invalid characters - please, encode the URL first")
+                        WMTLogger.e("PACUtils: Could not parse the PAC deeplink operation ID; check URL encoding")
                         return null
                     }
                     val totp = uri.getQueryParameter("totp") ?: uri.getQueryParameter("potp")
@@ -56,11 +56,11 @@ class PACUtils {
                 } ?: uri.queryParameterNames.firstOrNull()?.let {
                     return parseJWT(uri.getQueryParameter(it) ?: "")
                 } ?: run {
-                    WMTLogger.e("Failed to parse deeplink. Valid keys not found in Uri: $uri")
+                    WMTLogger.e("PACUtils: Input did not match a PAC deeplink: no query parameters found")
                     return null
                 }
             } catch (t: Throwable) {
-                WMTLogger.e("Failed to parse deeplink - $t")
+                WMTLogger.e("PACUtils: Could not read PAC deeplink parameters")
                 return null
             }
         }
@@ -88,16 +88,16 @@ class PACUtils {
                         val json = String(dataPayload, Charsets.UTF_8)
                         Gson().fromJson(json, PACData::class.java)
                     } catch (e: Exception) {
-                        WMTLogger.e("Failed to decode QR JWT from: $code")
-                        WMTLogger.e("With error: ${e.message}")
+                        WMTLogger.e("PACUtils: Could not decode the PAC JWT payload")
                         null
                     }
                 } else {
-                    WMTLogger.e("JWT Payload is empty, jwtParts contain: $jwtParts")
+                    WMTLogger.e("PACUtils: Input did not match a PAC JWT: empty payload")
+                    return null
                 }
             }
 
-            WMTLogger.e("Failed to decode QR JWT from: $jwtParts")
+            WMTLogger.e("PACUtils: Input did not match a PAC JWT: missing payload segment")
             return null
         }
     }
